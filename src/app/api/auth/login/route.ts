@@ -15,6 +15,17 @@ export async function GET(req: NextRequest) {
   const origin = getOriginFromRequest(req);
   const redirectUri = `${origin}/api/auth/callback`;
   const { clientId, hostId, isDynamicBootstrap } = await resolveClientConfig(req);
+
+  const hostname = new URL(origin).hostname;
+  const isLoopback = hostname === "localhost" || hostname === "127.0.0.1";
+  if (isDynamicBootstrap && !isLoopback) {
+    const target = new URL("/", origin);
+    target.searchParams.set(
+      "auth_error",
+      `OPENAI_CLIENT_ID is not set for ${hostname}. Register ${redirectUri} in OpenAI Platform OAuth apps and add OPENAI_CLIENT_ID in Vercel env vars.`,
+    );
+    return NextResponse.redirect(target);
+  }
   const { codeVerifier, codeChallenge } = generatePkcePair();
   const state = generateRandomToken(24);
   const nonce = generateRandomToken(24);

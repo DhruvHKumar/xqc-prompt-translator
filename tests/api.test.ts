@@ -50,6 +50,12 @@ describe("API routes", () => {
     );
     expect(badCallback.status).toBe(307);
     expect(badCallback.headers.get("location")).toContain("auth_error=invalid_oauth_state");
+
+    const hostedMissingClient = await loginHandler(
+      new NextRequest("https://promptimise.vercel.app/api/auth/login"),
+    );
+    expect(hostedMissingClient.status).toBe(307);
+    expect(hostedMissingClient.headers.get("location")).toContain("OPENAI_CLIENT_ID");
   });
 
   it("reports unauthenticated session and clears cookies on logout", async () => {
