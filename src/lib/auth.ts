@@ -15,7 +15,7 @@ export const COOKIE_TX = "xqc_oauth_tx";
 export const COOKIE_CLIENT = "xqc_oauth_client";
 export const COOKIE_SESSION = "xqc_oauth_session";
 
-const APP_DISPLAY_NAME = "xQc Prompt Translator";
+const APP_DISPLAY_NAME = "Promptimise";
 const DYNAMIC_CLIENT_PLACEHOLDER = "dynamic_agent_client";
 
 export interface OAuthTransaction {
@@ -185,11 +185,17 @@ export async function exchangeCodeForSession(params: {
     body.set("client_secret", clientSecret);
   }
 
-  const res = await fetch(OPENAI_TOKEN_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
+  let res: Response;
+  try {
+    res = await fetch(OPENAI_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : "network error";
+    throw new Error(`Could not reach auth.openai.com (${detail}).`);
+  }
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
@@ -296,11 +302,17 @@ export async function refreshOAuthSession(session: OAuthSession): Promise<OAuthS
     body.set("client_secret", clientSecret);
   }
 
-  const res = await fetch(OPENAI_TOKEN_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
+  let res: Response;
+  try {
+    res = await fetch(OPENAI_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : "network error";
+    throw new Error(`Could not reach auth.openai.com (${detail}).`);
+  }
 
   if (!res.ok) return null;
   const data = (await res.json()) as TokenEndpointResponse;

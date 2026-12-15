@@ -1,6 +1,6 @@
-# xQc Prompt Translator
+# Promptimise — xQc Prompt Translator
 
-Single-page AI prompt translator inspired by xQc's vibe-coding streams: paste chaotic, stream-of-consciousness prompts, inspect live red/yellow Word/Grammarly-style underlines, **Promptimise** into structured technical instructions, and hover any upgraded word to revert it back in place.
+Single-page AI prompt translator inspired by [xQc's AI prompt stream](https://www.youtube.com/watch?v=C3nuKQN_JUE): paste chaotic, stream-of-consciousness prompts, inspect live red/yellow Word/Grammarly-style underlines, **Promptimise** into structured technical instructions, and hover any upgraded word to revert it back in place.
 
 ## Features
 

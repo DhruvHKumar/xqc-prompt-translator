@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "xQc Prompt Translator — Promptimise",
+  title: "Promptimise — xQc Prompt Translator",
   description:
-    "Convert chaotic stream-of-consciousness prompts into structured, usable AI instructions with red/yellow underlines and hover-to-revert.",
+    "Studious prompt translator inspired by xQc's AI streams: live red/yellow underlines, one-key Promptimise optimization, and per-word hover-to-revert.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
+      <body className="min-h-screen antialiased selection:bg-[#FF5500]/20 selection:text-neutral-950">
         {children}
       </body>
     </html>

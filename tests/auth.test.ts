@@ -52,7 +52,7 @@ describe("auth helpers", () => {
     );
 
     expect(bootstrapUrl.searchParams.get("client_id")).toBe("dynamic_agent_client");
-    expect(bootstrapUrl.searchParams.get("agent_name_hint")).toBe("xQc Prompt Translator");
+    expect(bootstrapUrl.searchParams.get("agent_name_hint")).toBe("Promptimise");
     expect(bootstrapUrl.searchParams.get("ext_agent_host_id")).toBe("urn:uuid:1234");
     expect(bootstrapUrl.searchParams.get("scope")).toContain("chatgpt.tokens.use.direct");
     expect(bootstrapUrl.searchParams.get("resource")).toBe("https://api.openai.com/v1");
