@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeft, Check, Copy, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Copy, Redo2, Undo2 } from "lucide-react";
 import { renderFinalPromptText } from "@/lib/spans";
 import type { ChangeSegment, PromptSegment } from "@/lib/types";
 import { HoverRevertCard } from "./HoverRevertCard";
@@ -168,18 +168,18 @@ export function OptimizedPromptView({
                 type="button"
                 onClick={() => onSetAllReverted(true)}
                 disabled={activeCount === 0}
-                className="inline-flex items-center gap-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white disabled:opacity-40"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <Undo2 className="h-3.5 w-3.5" />
                 <span>Revert all</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSetAllReverted(false)}
                 disabled={revertedCount === 0}
-                className="inline-flex items-center gap-1 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white disabled:opacity-40"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Redo2 className="h-3.5 w-3.5" />
                 <span>Re-apply all</span>
               </button>
             </>

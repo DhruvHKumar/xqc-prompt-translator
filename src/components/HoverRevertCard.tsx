@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Sparkles } from "lucide-react";
+import { Redo2, Undo2 } from "lucide-react";
 import type { ChangeSegment } from "@/lib/types";
 
 interface HoverRevertCardProps {
@@ -80,12 +80,12 @@ export function HoverRevertCard({
         >
           {isReverted ? (
             <>
-              <Sparkles className="h-3.5 w-3.5" />
+              <Redo2 className="h-3.5 w-3.5" />
               <span>Re-apply upgrade</span>
             </>
           ) : (
             <>
-              <RotateCcw className="h-3.5 w-3.5" />
+              <Undo2 className="h-3.5 w-3.5" />
               <span>
                 Revert {segment.original ? `to "${segment.original}"` : "removal"}
               </span>

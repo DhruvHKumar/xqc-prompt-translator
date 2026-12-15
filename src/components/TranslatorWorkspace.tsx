@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { setAllSegmentsReverted, toggleSegmentRevert } from "@/lib/spans";
 import type {
@@ -206,6 +207,12 @@ export function TranslatorWorkspace({ initialAuthError = null }: TranslatorWorks
         </span>
 
         <nav aria-label="Project links" className="flex flex-wrap items-center gap-5 font-medium">
+          <Link
+            href="/privacy"
+            className="text-neutral-900 transition hover:text-[#FF5500]"
+          >
+            Privacy &amp; Data
+          </Link>
           <a
             href={XQC_VIDEO_URL}
             target="_blank"
